@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: onemap-backend
+  namespace: onedata
+spec:
+  replicas: 1  # Single pod - SQLite doesn't scale horizontally
+  selector:
+    matchLabels:
+      app: onemap-backend
+  template:
+    metadata:
+      labels:
+        app: onemap-backend
+    spec:
+      containers:
+        - name: backend
+          image: BACKEND_IMAGE_PLACEHOLDER
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATA_DIR
+              value: /app/data
+            - name: TILES_DIR
+              value: /app/tiles
+            - name: TIPPECANOE_USE_DOCKER
+              value: "false"
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+            - name: data
+              mountPath: /app/tiles
+              subPath: tiles
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: onemap-data

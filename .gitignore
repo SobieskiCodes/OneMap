@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Backend data (generated at runtime)
+backend/data/
+backend/tiles/
+backend/logs/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dev scripts
+scripts/logs/
+scripts/.dev-pids.json
+scripts/.dev-state.json
+
+# Debug utils (auto-generated)
+frontend/src/utils/debugLog.ts

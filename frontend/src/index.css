@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #e2e8f0;
+  --sidebar-active: #3b82f6;
+  --panel-bg: #1e293b;
+}
+
+/* ── Light Mode ──────────────────────────────────────────────────────
+   Inverts the slate/gray color scales via CSS custom properties.
+   Tailwind v4 utilities reference --color-{name}-{shade} variables,
+   so overriding them here themes the entire UI automatically.
+   ──────────────────────────────────────────────────────────────────── */
+.light {
+  --sidebar-bg: #ffffff;
+  --sidebar-text: #1e293b;
+  --panel-bg: #f8fafc;
+
+  /* Invert slate scale: dark shades become light, light shades become dark */
+  --color-slate-950: #f8fafc;
+  --color-slate-900: #f1f5f9;
+  --color-slate-800: #ffffff;
+  --color-slate-700: #e2e8f0;
+  --color-slate-600: #cbd5e1;
+  --color-slate-500: #94a3b8;
+  --color-slate-400: #64748b;
+  --color-slate-300: #475569;
+  --color-slate-200: #1e293b;
+  --color-slate-100: #0f172a;
+  --color-slate-50: #020617;
+
+  /* Invert gray scale (used in TimeSlider, DataSourcesPanel, ThemeToggle) */
+  --color-gray-900: #f1f5f9;
+  --color-gray-800: #ffffff;
+  --color-gray-700: #e2e8f0;
+  --color-gray-600: #cbd5e1;
+  --color-gray-500: #94a3b8;
+  --color-gray-400: #64748b;
+  --color-gray-300: #475569;
+  --color-gray-200: #1e293b;
+}
+
+/* Override text-white to dark text on light backgrounds */
+.light .text-white {
+  color: #1e293b;
+}
+
+/* Preserve white text on accent gradient backgrounds (blue, emerald, violet, etc.) */
+.light [class*="from-blue-"] .text-white,
+.light [class*="from-emerald-"] .text-white,
+.light [class*="from-violet-"] .text-white,
+.light [class*="from-teal-"] .text-white,
+.light [class*="from-purple-"] .text-white,
+.light [class*="from-indigo-"] .text-white {
+  color: #ffffff;
+}
+
+/* Same-element: text-white ON an accent gradient/solid button */
+.light [class*="from-blue-"][class*="text-white"],
+.light [class*="from-emerald-"][class*="text-white"],
+.light [class*="bg-blue-5"][class*="text-white"],
+.light [class*="bg-blue-6"][class*="text-white"] {
+  color: #ffffff;
+}
+
+/* Fix gradient-clip text (logo / panel headers) — make dark on light */
+.light .bg-clip-text.text-transparent {
+  background-image: linear-gradient(to right, #1e293b, #64748b) !important;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* MapLibre CSS fix */
+.maplibregl-canvas {
+  outline: none;
+}
+
+/* Minimize MapLibre attribution - make it subtle and not block UI */
+.maplibregl-ctrl-attrib {
+  font-size: 9px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.4) !important;
+  border-radius: 4px 0 0 0;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.maplibregl-ctrl-attrib:hover {
+  opacity: 1;
+}
+
+.maplibregl-ctrl-attrib-inner {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Light mode: attribution on light basemap */
+.light .maplibregl-ctrl-attrib {
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+
+.light .maplibregl-ctrl-attrib-inner {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.light .maplibregl-ctrl-attrib a {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* Collapse attribution by default */
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: 20px;
+}
+
+/* Modern thin scrollbar – visible on hover, fades when idle */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.3s;
+}
+
+.custom-scrollbar:hover {
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+}
+
+/* Webkit (Chrome / Edge / Safari) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+  transition: background 0.3s;
+}
+
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Light mode scrollbar — darker thumb for light backgrounds */
+.light .custom-scrollbar:hover {
+  scrollbar-color: rgba(100, 116, 139, 0.3) transparent;
+}
+
+.light .custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+}
+
+.light .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
+}
+
+/* Slide-up animation for cluster events panel */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.25s ease-out;
+}
+
+/* Progress bar slide animation for loading indicators */
+@keyframes slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}

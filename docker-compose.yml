@@ -1,0 +1,72 @@
+# Docker Compose for OneMap
+#
+# Full app:    docker compose up
+# Dev tools:   docker compose --profile tools up redis tippecanoe
+
+services:
+  # ============================================
+  # Application Services
+  # ============================================
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist data and tiles between container restarts
+      - onemap-data:/app/data
+      - onemap-tiles:/app/tiles
+    environment:
+      - DATA_DIR=/app/data
+      - TILES_DIR=/app/tiles
+      - TIPPECANOE_USE_DOCKER=false
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Empty = relative URLs, nginx proxies /api to backend
+        VITE_API_BASE: ""
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  # ============================================
+  # Development Tools (optional)
+  # ============================================
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    profiles:
+      - tools
+
+  # Local tippecanoe for development (if not using Docker)
+  tippecanoe:
+    image: ghcr.io/felt/tippecanoe:latest
+    volumes:
+      - ./backend:/data
+    profiles:
+      - tools
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["echo 'Run: docker compose run tippecanoe tippecanoe [args]'"]
+
+volumes:
+  onemap-data:
+  onemap-tiles:
+  redis_data:
